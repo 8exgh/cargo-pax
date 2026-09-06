@@ -155,6 +155,7 @@ export interface VerificationEmailTask {
 export interface OwnerNotificationTask {
   tenantId: string;
   email: string;
+  organizationName: string | null;
   forwardingAddress: string | null;
   createdAt: number;
 }

@@ -72,6 +72,8 @@ Conventions worth keeping:
 - `background-processor/package.json` pins `deepmerge-ts` via `overrides` (mailparser → html-to-text pulls a version with a stack-exhaustion advisory); `npm audit` is clean and mailparser's html→text path is verified.
 - "Delivered" without a readable date is recorded as delivered on the day it was observed (UPS's sample number does this).
 - Route files export only `GET`/`POST` (Next rejects other exports).
+- `nextjs-app/proxy.ts` (Next 16's middleware) permanently redirects any request that reached the container through Cloudflare on plain http or on a non-canonical hostname (`cargopax.fusenv.com`) to `https://cargopax.ca`, and `next.config.js` sends HSTS. It recognises Cloudflare only by `cf-visitor` / `cf-ray` / `cf-connecting-ip`: `next start` stamps `x-forwarded-proto: http` on **every** request it receives, so trusting that header alone redirected the Docker HEALTHCHECK, the deploy readiness loop and the processor's direct calls (all plain http to the container with no Cloudflare header). A Host that is an IP or localhost never triggers the host redirect, so a rewritten Host cannot loop. Search Console had listed `http://cargopax.ca/` as "Alternate page with proper canonical tag" because it served the full page.
+- Every public page needs its own `<title>`: a blog post's `seoTitle` must not repeat a product page's title (the small-teams post once shared "Shared package tracking for small teams" with `/shared-package-tracking`, and Google treats two pages with one title as rivals for one slot).
 - The UI keeps the JWT in localStorage, like the other 8examples sites; `/api/queries/account` answers 403 `needsVerification` for unverified accounts and the dashboard routes to `/verify`.
 
 ## Public pages
@@ -105,12 +107,13 @@ Secrets (all in `8exgh/devops`): `CARGO_PAX_JWT_SECRET`,
 `MIGADU_8EXAMPLES_API_KEY`, `OPENAI_API_KEY`. This repo needs `DEPLOY_TOKEN`.
 The processor reads inboxes with credentials from the app; no mail secrets.
 
-Mail-domain setup is code now (`lib/mail-domain.ts`), but `cargopax.ca`
-itself is not ready: as of 2026-08-23 its nameservers are Google Cloud DNS
-and its MX still points at SES (`inbound-smtp.us-east-1.amazonaws.com`) for
-the original AWS app. Cutting that over is an owner decision (it stops the
-old product receiving mail); the alternative is pointing `MAIL_DOMAIN` at a
-subdomain or another Migadu-hosted domain. Until the domain is live every
-registration records `mailbox_provision_failed` with the domain's real
+Mail-domain setup is code now (`lib/mail-domain.ts`). As of 2026-09-06
+`cargopax.ca` is on Cloudflare nameservers, served through the Server3
+tunnel (`configure-cargo-pax-cloudflare.yml`; `cargopax.fusenv.com` is the
+older alias on the same tunnel), and its MX points at Migadu
+(`aspmx1/aspmx2.migadu.com`), so the SES-era cutover described in earlier
+notes has happened. The zone does not force HTTPS at the edge, which is why
+`proxy.ts` does it. If provisioning ever reports the domain as not ready,
+every registration records `mailbox_provision_failed` with the domain's real
 reason and retries (backoff up to hourly); the dashboard shows "Setting up
 (retrying)". README "Before production" has the checklist.

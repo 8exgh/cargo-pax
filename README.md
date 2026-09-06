@@ -45,6 +45,14 @@ What is deliberate here, rather than habit:
   (`getSiteUrl`, `NEXT_PUBLIC_SITE_URL`, defaulting to the live domain), not
   at runtime: these pages are prerendered, so a runtime variable is read too
   late and the canonical would have shipped as `http://localhost:3000`.
+  Declaring it was not enough on its own: Search Console still reported
+  `http://cargopax.ca/` as an "alternate page with proper canonical tag"
+  because it served the complete page. `proxy.ts` now answers plain http
+  and the older `cargopax.fusenv.com` alias with a 308 to the canonical
+  origin, and `next.config.js` sends HSTS. Only requests carrying
+  Cloudflare's own headers are redirected; the processor, the Docker
+  health check and the deploy readiness loop talk to the container directly
+  and are untouched.
 - **`robots.ts` and `sitemap.ts`** list the public pages only. The signed-in
   app is disallowed: it would yield a login screen and nothing rankable.
 - **Structured data describes what is on the page** (Organization, WebSite,

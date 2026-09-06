@@ -855,7 +855,9 @@ export const posts: Post[] = [
   {
     slug: 'shared-package-tracking-workflow-for-small-teams',
     title: 'A shared package tracking workflow for small teams',
-    seoTitle: 'Shared package tracking for small teams',
+    // Distinct from the /shared-package-tracking product page, which owns
+    // that phrase: Search Console treats two pages with one title as rivals.
+    seoTitle: 'A five-step package tracking workflow for small teams',
     description:
       'A lightweight way for offices, studios, clinics and field teams to know what is arriving, who ordered it and when someone should be ready for it.',
     published: '2026-08-31',

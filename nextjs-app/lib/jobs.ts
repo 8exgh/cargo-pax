@@ -262,14 +262,15 @@ async function notifyOwnerOfSignups(): Promise<void> {
   for (const task of getOwnerNotificationsToSend()) {
     try {
       const sent = await notifyOwner(
-        `New account: ${task.email}`,
+        task.organizationName ? `New account: ${task.organizationName} (${task.email})` : `New account: ${task.email}`,
         [
           `A new ${SITE_NAME} account was created.`,
           '',
-          `Email:      ${task.email}`,
-          `Forward to: ${task.forwardingAddress ?? '(none requested)'}`,
-          `Tenant:     ${task.tenantId}`,
-          `Created:    ${new Date(task.createdAt).toISOString()}`
+          `Organization: ${task.organizationName ?? '(not named)'}`,
+          `Email:        ${task.email}`,
+          `Forward to:   ${task.forwardingAddress ?? '(none requested)'}`,
+          `Tenant:       ${task.tenantId}`,
+          `Created:      ${new Date(task.createdAt).toISOString()}`
         ].join('\n')
       );
       if (sent) {

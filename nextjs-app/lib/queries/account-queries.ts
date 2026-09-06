@@ -326,6 +326,7 @@ export function getOwnerNotificationsToSend(): OwnerNotificationTask[] {
     tasks.push({
       tenantId,
       email: state.email!,
+      organizationName: state.organizationName,
       forwardingAddress: state.mailbox ? `${state.mailbox.localPart}@${state.mailbox.domain}` : null,
       createdAt: state.createdAt!
     });
