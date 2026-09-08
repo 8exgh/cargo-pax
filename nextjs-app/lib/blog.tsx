@@ -32,6 +32,271 @@ const Code = ({ children }: { children: ReactNode }) => (
 
 export const posts: Post[] = [
   {
+    slug: 'tracking-number-format-ups-dhl-fedex-canada-post',
+    title: 'Tracking number formats: UPS, DHL, FedEx and Canada Post',
+    seoTitle: 'Tracking number formats: UPS, DHL, FedEx & Canada Post',
+    description:
+      'Identify a possible carrier from your tracking number. Compare UPS, DHL, FedEx and Canada Post formats, then confirm which service has your package.',
+    published: '2026-09-08',
+    modified: '2026-09-08',
+    readingMinutes: 7,
+    category: 'Tracking help',
+    audience: 'Anyone with a tracking number but no clear carrier name',
+    topics: [
+      'tracking number format',
+      'what carrier is my tracking number',
+      'UPS tracking number format',
+      'DHL tracking number format',
+      'FedEx tracking number format',
+      'Canada Post tracking number format'
+    ],
+    body: (
+      <>
+        <P>
+          You have a tracking number in an email, a screenshot or a supplier&rsquo;s message, but no carrier name.
+          Should you paste it into UPS, DHL, FedEx or Canada Post? The tracking number format can help narrow
+          that down. Its length and first few characters are useful clues, especially when the original
+          shipping link is missing.
+        </P>
+        <P>
+          Start with the shipping confirmation if you still have it. A carrier name and its official tracking
+          link are stronger evidence than the number&rsquo;s shape. Several carriers use the same number lengths,
+          and one carrier can accept several kinds of tracking references.
+        </P>
+
+        <div className="my-5 rounded-lg border border-blue-200 bg-blue-50 p-5 text-gray-800 leading-7">
+          <strong>Quick check:</strong> <Code>1Z</Code> followed by 16 characters points to UPS. A 10-digit
+          number is a familiar DHL Express format; 12 digits is a FedEx Express format; and Canada Post lists
+          16-digit or 13-character parcel numbers. Use these as starting points, then confirm with the sender
+          or the carrier&rsquo;s tracking result.
+        </div>
+
+        <H2>Tracking number formats at a glance</H2>
+        <P>
+          This table covers useful parcel-tracking clues for Canadian recipients. It is not a complete list
+          of every freight, return or partner-service identifier. The carrier sections below link to the
+          official documentation behind each format.
+        </P>
+        <div className="my-5 overflow-x-auto rounded-lg border border-gray-200">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <caption className="px-4 py-3 text-left font-medium text-gray-900">
+              Common tracking formats and where to confirm them
+            </caption>
+            <thead className="bg-gray-50 text-gray-900">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">Carrier or service</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Format clue</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Where to check</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 text-gray-700">
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">UPS</th>
+                <td className="px-4 py-3"><Code>1Z</Code> + 16 letters or digits; other formats exist</td>
+                <td className="px-4 py-3">
+                  <a href="https://www.ups.com/track" className="text-blue-700 underline">UPS tracking</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">DHL Express</th>
+                <td className="px-4 py-3">10 digits for an Express shipment number</td>
+                <td className="px-4 py-3">
+                  <a href="https://www.dhl.com/ca-en/home/tracking.html" className="text-blue-700 underline">
+                    DHL tracking
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">DHL eCommerce</th>
+                <td className="px-4 py-3">10–39 characters; may contain letters and digits</td>
+                <td className="px-4 py-3">The DHL tracking link in the merchant&rsquo;s shipping email</td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">FedEx</th>
+                <td className="px-4 py-3">12 digits for Express; length alone cannot identify the carrier</td>
+                <td className="px-4 py-3">
+                  <a href="https://www.fedex.com/en-ca/tracking.html" className="text-blue-700 underline">
+                    FedEx Canada tracking
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Canada Post</th>
+                <td className="px-4 py-3">16 digits or 13 alphanumeric characters; notice cards have 15 digits</td>
+                <td className="px-4 py-3">
+                  <a
+                    href="https://www.canadapost-postescanada.ca/track-reperage/en"
+                    className="text-blue-700 underline"
+                  >
+                    Canada Post Track
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <H2>UPS tracking number format: look for 1Z, but allow exceptions</H2>
+        <P>
+          The familiar UPS parcel number starts with <Code>1Z</Code> and has 18 characters in total.
+          However, UPS also lists 12-digit, 9-digit and T-prefixed formats, plus separate identifiers for
+          services such as Mail Innovations. A number without <Code>1Z</Code> can still belong to UPS.
+          See the examples in{' '}
+          <a href="https://www.ups.com/ca/en/support/tracking-support" className="text-blue-700 underline">
+            UPS Canada&rsquo;s tracking support FAQ
+          </a>
+          .
+        </P>
+        <P>
+          If the supplier says UPS, try the complete number on UPS tracking even when it looks unfamiliar.
+          Avoid adding a prefix or removing digits to make it resemble the format you expected. If you copied
+          it from a photograph, compare each character with the printed tracking line before trying again.
+        </P>
+
+        <H2>DHL tracking number format: Express and eCommerce differ</H2>
+        <P>
+          DHL Express uses a 10-digit shipment number, as explained in{' '}
+          <a
+            href="https://www.dhlexpress.nl/en/consumer/faq/express-account-zendingsnummer/my-shipment-number-dhl-express-or-dhl-ecommerce"
+            className="text-blue-700 underline"
+          >
+            DHL Express&rsquo;s number-format FAQ
+          </a>
+          . DHL eCommerce has a wider range: its{' '}
+          <a
+            href="https://www.dhl.com/ca-en/home/customer-service/ecommerce-tracking-faq.html"
+            className="text-blue-700 underline"
+          >
+            Canadian tracking FAQ
+          </a>{' '}
+          describes IDs between 10 and 39 characters, using numbers, letters or both.
+        </P>
+        <P>
+          That makes the service name useful. Keep the merchant&rsquo;s original DHL link, particularly for an
+          eCommerce shipment, instead of assuming every DHL identifier belongs in an Express tracking form.
+          If the sender supplied only a number, ask which DHL service carried the order.
+        </P>
+
+        <H2>FedEx tracking number format: 12 digits is a clue</H2>
+        <P>
+          FedEx documents a 12-digit Express tracking number in its{' '}
+          <a
+            href="https://developer.fedex.com/api/en-ca/catalog/open-ship/docs.html"
+            className="text-blue-700 underline"
+          >
+            official shipping-label specifications
+          </a>
+          . The same documentation distinguishes the tracking number from the longer barcode that contains
+          it. When reading a label, copy the printed tracking number rather than assuming that every digit
+          encoded in a barcode belongs in the tracking box.
+        </P>
+        <P>
+          Twelve digits cannot settle the carrier on their own: UPS also lists a 12-digit format. If a tracking
+          app suggests FedEx but the shipping confirmation says UPS, follow the confirmation and check the
+          official result. Do not treat a different number length as proof that a FedEx shipment is invalid;
+          use the sender&rsquo;s carrier link when the format is unfamiliar.
+        </P>
+
+        <H2>Canada Post tracking number format: parcel number or notice card?</H2>
+        <P>
+          Canada Post lists two parcel-number formats: 16 numeric digits or 13 alphanumeric characters. A
+          Delivery Notice Card has a separate 15-digit number that can also be entered in Track. These
+          options are explained in{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/how-to-use-track.page"
+            className="text-blue-700 underline"
+          >
+            Canada Post&rsquo;s guide to using Track
+          </a>
+          .
+        </P>
+        <P>
+          If the number came from a card left at your door, use Canada Post&rsquo;s lookup even if an app
+          suggests another carrier. You are holding a delivery-notice reference, which may overlap with
+          another carrier&rsquo;s parcel-number format. If the number came from a retailer instead, look for
+          the shipping confirmation rather than the order receipt.
+        </P>
+
+        <H2>How to identify the carrier when the format is ambiguous</H2>
+        <ol className="list-decimal pl-6 text-gray-700 space-y-3 my-4 leading-7">
+          <li>
+            <strong>Find the shipping message.</strong> Search your email for the shop name and words such as
+            &ldquo;shipped&rdquo;, &ldquo;tracking&rdquo; or &ldquo;waybill&rdquo;. Check the order&rsquo;s shipment
+            details too; one order may have more than one parcel.
+          </li>
+          <li>
+            <strong>Identify what you copied.</strong> An order number identifies a purchase. A tracking
+            number identifies a shipment. A delivery-notice number refers to the carrier&rsquo;s notice.
+            Start with the field explicitly labelled for tracking.
+          </li>
+          <li>
+            <strong>Use the carrier&rsquo;s own link.</strong> Open the official tracking site named in the
+            shipping details. Keep the full identifier, including leading zeroes and letters, and enter it
+            without the visual spacing used on a label.
+          </li>
+          <li>
+            <strong>Check that the result fits the shipment.</strong> Compare the shipping date and any
+            destination details shown with your order. If the result is missing or does not match, ask the
+            sender to confirm the carrier, service and complete tracking number together.
+          </li>
+        </ol>
+        <P>
+          For example, suppose a supplier sends you a 12-digit number and CargoPax suggests more than one
+          carrier. The useful next step is to retrieve the carrier link from that supplier&rsquo;s email.
+          Choosing a carrier just to dismiss the prompt can leave you watching the wrong tracking page.
+        </P>
+
+        <H2>What if the number looks right but tracking finds nothing?</H2>
+        <P>
+          A format match does not prove that the carrier has received the parcel. DHL says tracking events
+          usually appear within 24–48 hours of receiving the tracking ID, generally once the shipment reaches
+          its facility. Its{' '}
+          <a href="https://www.dhl.com/ca-en/home/tracking.html" className="text-blue-700 underline">
+            tracking help
+          </a>{' '}
+          recommends contacting the sender when an ID does not work. Treat that timing as DHL guidance,
+          rather than a deadline shared by every carrier.
+        </P>
+        <P>
+          First confirm the number and service. If tracking already showed movement and then went quiet,
+          that is a different problem; our guide to{' '}
+          <Link href="/blog/why-tracking-number-is-not-updating" className="text-blue-700 underline">
+            why a tracking number stops updating
+          </Link>{' '}
+          explains the next checks. If you cannot find a number at all, start with{' '}
+          <Link href="/blog/track-package-without-tracking-number" className="text-blue-700 underline">
+            ways to locate a UPS or FedEx shipment without its tracking number
+          </Link>
+          .
+        </P>
+
+        <H2>Keep the carrier and tracking number together in CargoPax</H2>
+        <P>
+          Once you have identified the shipment, save its carrier link or paste its number into CargoPax.
+          Recognized formats can select a carrier for you. When supported formats overlap, CargoPax asks
+          you to choose; an official carrier URL supplies that context directly. If a valid number is not
+          recognized, select the known carrier or paste its tracking link.
+        </P>
+        <P>
+          For DHL eCommerce and other service-specific references, prefer the original supported carrier link.
+          Format detection is a convenience, and does not cover every identifier a carrier accepts. Forwarding
+          a shipping email to your CargoPax address can also add supported tracking links from the message.
+          Give the parcel a useful name, such as &ldquo;replacement monitor&rdquo;, so you can find it later.
+        </P>
+        <P>
+          CargoPax checks a shipment when it is added. Use <strong>Refresh all</strong> to request fresh checks
+          for undelivered shipments on supported carriers. Your UPS, DHL, FedEx and Canada Post parcels can
+          then share one list, with the carrier&rsquo;s published milestones and estimated delivery dates.
+          See{' '}
+          <Link href="/how-it-works" className="text-blue-700 underline">how email forwarding works</Link>{' '}
+          or check the{' '}
+          <Link href="/carriers" className="text-blue-700 underline">supported carriers</Link>
+          .
+        </P>
+      </>
+    )
+  },
+  {
     slug: 'why-tracking-number-is-not-updating',
     title: 'Why is my tracking number not updating? 8 reasons package status goes quiet',
     seoTitle: 'Why is my tracking number not updating? 8 reasons',
