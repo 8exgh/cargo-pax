@@ -91,7 +91,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
 
       <div className="mt-12 border-t border-gray-200 pt-8 text-gray-700">
         <p>
-          CargoPax does this for you automatically —{' '}
+          Keep your incoming packages in one shared list with CargoPax —{' '}
           <Link href="/how-it-works" className="text-blue-700 underline">
             see how it works
           </Link>{' '}

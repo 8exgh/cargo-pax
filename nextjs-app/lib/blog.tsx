@@ -32,6 +32,622 @@ const Code = ({ children }: { children: ReactNode }) => (
 
 export const posts: Post[] = [
   {
+    slug: 'package-delivered-but-not-received-canada',
+    title: 'Package says delivered but not received? What to do in Canada',
+    seoTitle: 'Package delivered but not received? A Canadian guide',
+    description:
+      'Package marked delivered but missing? Check the delivery evidence, lockers and mailroom, then follow the Canadian reporting steps for your carrier.',
+    published: '2026-09-08',
+    modified: '2026-09-08',
+    readingMinutes: 8,
+    category: 'Delivery help',
+    audience: 'Canadian households and teams looking for a parcel marked delivered',
+    topics: [
+      'package delivered but not received',
+      'package says delivered but not received Canada',
+      'Canada Post delivered but not received',
+      'FedEx delivered but no package',
+      'UPS says delivered but no package',
+      'DHL delivered but not received',
+      'delivered to mailroom but not received'
+    ],
+    body: (
+      <>
+        <P>
+          The delivery email has arrived. The package has not. At home, that may mean an empty doorstep;
+          at work, it may mean everyone can see the delivered status but nobody knows who took the box.
+          Start by finding out what the carrier recorded, then use that evidence to check the receiving
+          location and report anything that does not match.
+        </P>
+        <div className="my-5 rounded-lg border border-blue-200 bg-blue-50 p-5 text-gray-800 leading-7">
+          <strong>What to do first:</strong> open the official carrier tracking page, save the delivery
+          details, and check the location or person named there. Confirm the shipping address with the
+          seller. If you still cannot locate the parcel, use the carrier&rsquo;s missing-package process
+          below and notify the sender. You do not need to decide whether it was misdelivered or stolen
+          before reporting that you have not received it.
+        </div>
+        <P>
+          This guide covers packages whose latest carrier status is <strong>Delivered</strong>. If yours
+          still says out for delivery, on hold or exception, start with our{' '}
+          <Link href="/blog/delivery-exception-meaning-what-to-do" className="text-blue-700 underline">
+            delivery-exception guide
+          </Link>
+          . A delivery attempt and a completed delivery call for different checks.
+        </P>
+
+        <H2>1. Confirm which parcel was marked delivered</H2>
+        <P>
+          Open the shipping details for the missing item, rather than relying only on an order-level
+          notification. Check whether the seller assigned more than one tracking number to the order.
+          Then match the number in the notification to the parcel you are looking for.
+        </P>
+        <P>
+          Compare the address on the order confirmation with the address you intended to use, including the
+          unit or suite. If the carrier shows a destination city or postal code, compare those too. When
+          the details do not agree, send the discrepancy to the seller and ask them to verify the shipping
+          label and tracking number together.
+        </P>
+        <P>
+          Save the carrier&rsquo;s delivery timestamp, location note and any available photograph or signature.
+          FedEx Canada, for example, explains how to access{' '}
+          <a
+            href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/delivery-management/proof-of-delivery.html"
+            className="text-blue-700 underline"
+          >
+            picture or signature proof of delivery
+          </a>
+          . A picture is available only when one was captured and provided; its absence alone does not tell
+          you where the package went.
+        </P>
+
+        <H2>2. Follow the delivery location, including the handoff inside your building</H2>
+        <H3>A house or safe-drop location</H3>
+        <P>
+          Look at the delivery note or photo before searching. Check the entrance it shows, sheltered spots
+          around the property, and whether someone at home brought the parcel inside. UPS recommends checking
+          alternate locations around the home and with people who may have collected it in its{' '}
+          <a href="https://www.ups.com/ca/en/support/tracking-support" className="text-blue-700 underline">
+            Canadian tracking FAQ
+          </a>
+          .
+        </P>
+        <P>
+          If the photograph shows an unfamiliar doorway, save it and describe the visible difference in your
+          report: for example, &ldquo;The photo shows a wooden porch; our entrance has concrete steps.&rdquo;
+          Ask the carrier to verify the delivery location. An observable mismatch is more useful than a guess
+          about what happened.
+        </P>
+
+        <H3>An apartment, condo or community mailbox</H3>
+        <P>
+          Check your own mailbox as well as the building&rsquo;s package area. Canada Post&rsquo;s{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/personal/mailboxes-and-lockers/parcel-lockers.page"
+            className="text-blue-700 underline"
+          >
+            apartment and condo parcel lockers
+          </a>{' '}
+          use a key left in your mailbox to identify the compartment containing your parcel. Its{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/missing-package-showing-as-delivered.page"
+            className="text-blue-700 underline"
+          >
+            missing-delivery checklist
+          </a>{' '}
+          also covers community-mailbox parcel compartments, concierge desks and building security.
+        </P>
+        <P>
+          If there is no key, a key that does not open the indicated compartment, or an empty compartment,
+          report that exact problem to Canada Post with the tracking number. Note the compartment label if
+          you have one. For a separate locker system operated by your building, ask the concierge or building
+          manager to check its access notification and receiving record.
+        </P>
+
+        <H3>An office, mailroom or campus</H3>
+        <P>
+          Canada Post notes that an institution&rsquo;s mailroom can be its final delivery point, with internal
+          distribution happening later. That makes the receiving desk the next place to investigate. See its{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/missing-package-showing-as-delivered.page"
+            className="text-blue-700 underline"
+          >
+            guidance for business and institutional deliveries
+          </a>
+          .
+        </P>
+        <P>
+          Give reception the carrier, tracking number, delivery time and any recorded recipient name. Ask
+          whether the package was logged, placed on a shelf, handed to another department or moved by an
+          internal courier. Searching only under the buyer&rsquo;s name can miss a parcel addressed to the
+          company or a different employee.
+        </P>
+        <P>
+          For example, if tracking records a delivery at 10:20 a.m. but your desk is empty, ask the receiving
+          team to check that time in its log. A matching entry gives you an internal handoff to follow.
+          If there is no match, include that result when reporting the missing parcel to the carrier.
+        </P>
+
+        <H2>3. Report the missing package through the right carrier</H2>
+        <P>
+          Use the carrier identified in the delivery event. If an international tracking page names a local
+          delivery partner, keep both references and ask the sender to confirm which one records the final
+          delivery. DHL eCommerce, for example, documents its use of delivery partners in its{' '}
+          <a
+            href="https://www.dhl.com/ca-en/home/customer-service/ecommerce-tracking-faq.html"
+            className="text-blue-700 underline"
+          >
+            Canadian tracking FAQ
+          </a>
+          . A DHL label alone does not identify the company that brought a particular parcel to your door.
+        </P>
+        <div className="my-5 overflow-x-auto rounded-lg border border-gray-200">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <caption className="px-4 py-3 text-left font-medium text-gray-900">
+              Canadian reporting routes for a parcel marked delivered but still missing
+            </caption>
+            <thead className="bg-gray-50 text-gray-900">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">Carrier or service</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Where to start</th>
+                <th scope="col" className="px-4 py-3 font-semibold">What to know</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 text-gray-700">
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Canada Post</th>
+                <td className="px-4 py-3">
+                  Complete the location checks, then follow the investigation link in{' '}
+                  <a
+                    href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/missing-package-showing-as-delivered.page"
+                    className="text-blue-700 underline"
+                  >
+                    Canada Post&rsquo;s missing-delivery guide
+                  </a>
+                  .
+                </td>
+                <td className="px-4 py-3">
+                  Reporting a missing delivery and seeking compensation are different steps. Only the
+                  sender can start a compensation claim.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">FedEx</th>
+                <td className="px-4 py-3">
+                  Enter the tracking number and select <strong>Report Missing Package</strong> below the
+                  status or delivery picture. Follow the{' '}
+                  <a
+                    href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/delivery-management/report-package-missing.html"
+                    className="text-blue-700 underline"
+                  >
+                    FedEx Canada reporting steps
+                  </a>
+                  .
+                </td>
+                <td className="px-4 py-3">
+                  Confirm the original destination address and your contact details, then save the case
+                  number. This reporting option excludes FedEx Freight.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">UPS</th>
+                <td className="px-4 py-3">
+                  Contact the sender or use{' '}
+                  <a href="https://www.ups.com/ca/en/support/file-a-claim" className="text-blue-700 underline">
+                    UPS Canada&rsquo;s claim page
+                  </a>
+                  , which offers guest filing for recipients.
+                </td>
+                <td className="px-4 py-3">
+                  Some shipper accounts restrict recipient claims. If that blocks you, ask the sender to
+                  proceed. UPS also directs recipients to the shipper for claim updates.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">DHL Express</th>
+                <td className="px-4 py-3">
+                  Use{' '}
+                  <a href="https://www.dhl.com/discover/en-ca/contact" className="text-blue-700 underline">
+                    DHL Express Canada support
+                  </a>{' '}
+                  with your shipment number and delivery details.
+                </td>
+                <td className="px-4 py-3">
+                  Explain that tracking records delivery but you have not received the parcel, and ask
+                  for the delivery location to be checked. Keep the sender informed.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">DHL eCommerce</th>
+                <td className="px-4 py-3">
+                  Contact the merchant or online shop, as directed in the{' '}
+                  <a
+                    href="https://www.dhl.com/ca-en/home/customer-service/ecommerce-tracking-faq.html"
+                    className="text-blue-700 underline"
+                  >
+                    DHL eCommerce Canada FAQ
+                  </a>
+                  .
+                </td>
+                <td className="px-4 py-3">
+                  Include any local-carrier tracking reference. Ask the merchant to check the delivery
+                  with its shipping partner; use the named local carrier&rsquo;s reporting route too.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <P>
+          These are starting points for reporting, not guarantees that a claim will be accepted. If a form
+          does not accept the shipment, save its explanation and send it to the seller or carrier support.
+          Ask what the next step is and who needs to take it.
+        </P>
+
+        <H2>Do you have to wait 24 or 48 hours?</H2>
+        <P>
+          Do the location checks and save the evidence as soon as you notice the problem. For the Canadian
+          reporting routes above, there is no single waiting period to apply to all four carriers. Canada
+          Post directs you to an investigation after its checks; FedEx provides a reporting flow for parcels
+          already marked delivered. Follow the instructions for your shipment and any separate process the
+          seller gives you.
+        </P>
+        <P>
+          Distinguish a request to allow time for an investigation from a reason to postpone reporting a
+          clear mismatch. If the photo, address or recorded recipient does not fit, tell the carrier and
+          sender what differs. If support asks you to wait, record the case number and the date you should
+          follow up. A vague &ldquo;check later&rdquo; is harder to act on than a specific next contact date.
+        </P>
+
+        <H2>4. Send the seller a report they can act on</H2>
+        <P>
+          Keep your order confirmation, tracking record, available delivery evidence and carrier case number
+          together. Tell the seller what you checked and what remains unexplained. The following is a message
+          template; replace the brackets and include only details you have verified.
+        </P>
+        <div className="my-5 rounded-lg border border-gray-200 bg-gray-50 p-5 text-gray-800 leading-7 space-y-3">
+          <p className="font-semibold">Subject: Order [order number] marked delivered, parcel not received</p>
+          <p>
+            Hello, [carrier] tracking number [number] shows delivery on [date and time], but I have not
+            received this parcel. The shipping address on my order is [address, including unit or suite].
+          </p>
+          <p>
+            I checked [locations and people actually checked]. The delivery record shows [location,
+            recipient name or photo details]. The unresolved issue is [describe the mismatch or missing
+            parcel without assuming a cause].
+          </p>
+          <p>
+            I reported this to [carrier] under case [number], with a follow-up expected on [date, if given].
+            I have attached the tracking record and relevant delivery evidence.
+          </p>
+          <p>
+            Please confirm that this tracking number and shipping label belong to my order, help investigate
+            the delivery, and let me know your next step if the parcel cannot be located.
+          </p>
+        </div>
+        <P>
+          Send the address and attachments through the seller&rsquo;s or carrier&rsquo;s support channel.
+          In a workplace, have one person coordinate the follow-up so reception, the buyer and the supplier
+          use the same case reference.
+        </P>
+
+        <H2>Who handles an investigation, claim or replacement?</H2>
+        <P>
+          Ask the carrier to investigate the delivery record and location. Ask the seller about the order
+          and its proposed resolution. Those conversations can run together, but the people authorized to
+          request a carrier payment may differ from the people reporting a missing package.
+        </P>
+        <P>
+          Canada Post&rsquo;s{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/claims/missing-packages.page"
+            className="text-blue-700 underline"
+          >
+            investigation guidance
+          </a>{' '}
+          distinguishes sender and recipient inquiries from compensation, which the sender must pursue.
+          UPS likewise involves the shipper in its{' '}
+          <a href="https://www.ups.com/ca/en/support/file-a-claim" className="text-blue-700 underline">
+            claim review and updates
+          </a>
+          . This is why keeping the seller informed matters even when you have already opened a case yourself.
+        </P>
+        <P>
+          A delivered scan alone does not explain why the parcel is missing, and opening a case does not
+          promise a replacement or refund. Ask for the investigation result and the seller&rsquo;s response
+          for your order. Keep any response deadlines supplied by the seller or marketplace with your records.
+        </P>
+
+        <H2>Keep carrier delivery and personal receipt visible</H2>
+        <P>
+          For a team, finish the receiving process by recording where the parcel actually went and who
+          collected it. A simple receiving log can use four fields: tracking number, person who accepted
+          it, storage location, and handoff time. That gives the next person somewhere concrete to look.
+        </P>
+        <P>
+          CargoPax keeps supported carrier links, tracking numbers and published journey dates in a shared
+          list. Its delivered milestone reflects the carrier information, not confirmation that the final
+          person has the box. Open the saved carrier link for delivery evidence and follow-up;{' '}
+          <strong>Refresh all</strong> skips shipments already marked delivered. Keep the receiving log and
+          any missing-package case separately. Our{' '}
+          <Link href="/blog/shared-package-tracking-workflow-for-small-teams" className="text-blue-700 underline">
+            shared tracking workflow
+          </Link>{' '}
+          explains how to organize incoming parcels before that final handoff.
+        </P>
+      </>
+    )
+  },
+  {
+    slug: 'delivery-exception-meaning-what-to-do',
+    title: 'What does delivery exception mean? A guide for UPS, FedEx, DHL and Canada Post',
+    seoTitle: 'Delivery exception meaning: when to wait or act',
+    description:
+      'Learn what delivery exception means for UPS and FedEx, how DHL holds and Canada Post notices differ, and when to wait, contact the sender or arrange pickup.',
+    published: '2026-09-08',
+    modified: '2026-09-08',
+    readingMinutes: 6,
+    category: 'Tracking help',
+    audience: 'Anyone whose package shows an exception, hold or interrupted delivery',
+    topics: [
+      'delivery exception meaning',
+      'what does delivery exception mean',
+      'UPS exception',
+      'FedEx delivery exception',
+      'DHL shipment on hold',
+      'Canada Post check delivery progress'
+    ],
+    body: (
+      <>
+        <P>
+          Your package was moving toward its delivery date. Now the tracking page says &ldquo;delivery
+          exception&rdquo;, and it is unclear whether you should wait, call someone or go looking for it.
+          The useful answer is usually in the event details underneath that headline. A weather delay,
+          a missing apartment number and an unsuccessful delivery attempt need different responses.
+        </P>
+        <div className="my-5 rounded-lg border border-blue-200 bg-blue-50 p-5 text-gray-800 leading-7">
+          <strong>The short answer:</strong> a delivery exception means something has interrupted the normal
+          delivery process. Read the reason, check the latest delivery estimate and follow any request for
+          information or pickup. The status alone does not establish that a parcel is lost or being returned.
+        </div>
+        <P>
+          UPS and FedEx use exception language in their tracking. DHL may show a shipment hold, while Canada
+          Post describes particular situations such as an interrupted delivery or a notice left for pickup.
+          Those messages are worth reading individually: they are not interchangeable instructions.
+        </P>
+
+        <H2>What each carrier&rsquo;s message means</H2>
+        <H3>UPS exception: open the shipment progress details</H3>
+        <P>
+          UPS says an exception means the parcel is in its network, but an unexpected problem could change
+          the scheduled delivery date. The explanation appears in the Shipment Progress section of Tracking
+          Detail, and a changed delivery date will appear in tracking. See{' '}
+          <a
+            href="https://www.ups.com/ca/en/support/tracking-support/where-is-my-package/understanding-tracking-status"
+            className="text-blue-700 underline"
+          >
+            UPS Canada&rsquo;s tracking-status guide
+          </a>
+          .
+        </P>
+        <P>
+          Read the latest event before making a plan. If it asks for an address correction, follow up on
+          that request. If it reports a network disruption and supplies a new estimate, use the new estimate
+          when arranging to receive the parcel.
+        </P>
+
+        <H3>FedEx delivery exception: check the reason in Travel History</H3>
+        <P>
+          FedEx Canada gives examples including holiday closures and a required signature when nobody is
+          available. It says FedEx may contact the person able to supply information or take action. Its{' '}
+          <a
+            href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/package-status/delivery-exception.html"
+            className="text-blue-700 underline"
+          >
+            delivery-exception explanation
+          </a>{' '}
+          covers these situations, and its{' '}
+          <a
+            href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/package-status/my-delay-mean.html"
+            className="text-blue-700 underline"
+          >
+            delay guide
+          </a>{' '}
+          points readers to Travel History for the specific event.
+        </P>
+        <P>
+          An exception does not necessarily mean the shipment will arrive late, according to{' '}
+          <a
+            href="https://www.fedex.com/en-us/customer-support/faqs/receiving/tracking-questions/delivery-exception.html"
+            className="text-blue-700 underline"
+          >
+            FedEx&rsquo;s U.S. tracking FAQ
+          </a>
+          . Treat the delivery estimate and the exception reason as two pieces of information to check together.
+        </P>
+
+        <H3>DHL shipment on hold: find out what is holding it</H3>
+        <P>
+          A DHL Express hold can involve waiting for a transport connection, clearance processing or other
+          checks. DHL describes those possibilities in its{' '}
+          <a
+            href="https://www.dhl.com/discover/en-sg/ship-with-dhl/general-queries"
+            className="text-blue-700 underline"
+          >
+            Express tracking FAQ for Singapore
+          </a>
+          . That explanation helps interpret the phrase; the event details and instructions for your own
+          shipment determine what to do next.
+        </P>
+        <P>
+          Open the original tracking link to confirm the DHL service and any requested action. If the reason
+          is unclear, use{' '}
+          <a href="https://www.dhl.com/ca-en/home/customer-service.html" className="text-blue-700 underline">
+            DHL Canada&rsquo;s customer-service page
+          </a>{' '}
+          to reach the appropriate division. A hold message by itself is not enough to conclude that you owe
+          a payment or that the parcel is ready to collect.
+        </P>
+
+        <H3>Canada Post: check the specific delivery or pickup status</H3>
+        <P>
+          Canada Post&rsquo;s &ldquo;Check delivery progress&rdquo; message directs you to details about an
+          interrupted delivery. &ldquo;Notice left&rdquo; means the parcel was sent to a post office for pickup;
+          &ldquo;Available for pickup&rdquo; confirms it has arrived there. A rescheduled delivery attempt can
+          instead mean the parcel went back to the depot and cannot yet be collected. These distinctions
+          appear in{' '}
+          <a
+            href="https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/tracking-statuses.page"
+            className="text-blue-700 underline"
+          >
+            Canada Post&rsquo;s status guide
+          </a>
+          .
+        </P>
+        <P>
+          Follow the card or tracking instructions for when and where to collect it. Bring your notice card,
+          if you have one, and government-issued photo ID. A missed doorstep delivery is not a reason to
+          visit the nearest depot without checking the collection instructions first.
+        </P>
+
+        <H2>Should you wait or take action?</H2>
+        <P>
+          Use the specific reason to choose your next step. These are practical responses to the situations
+          above, rather than a promise that every carrier will resolve them on the same schedule.
+        </P>
+        <div className="my-5 overflow-x-auto rounded-lg border border-gray-200">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <caption className="px-4 py-3 text-left font-medium text-gray-900">
+              Match the tracking detail to a useful next step
+            </caption>
+            <thead className="bg-gray-50 text-gray-900">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">What the detail says</th>
+                <th scope="col" className="px-4 py-3 font-semibold">What to do</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 text-gray-700">
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Weather or transport disruption</th>
+                <td className="px-4 py-3">
+                  Check the revised estimate and any instructions. If none require a response, monitor for
+                  the next update; contact the carrier if the estimate passes without a useful update.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Address or access information needed</th>
+                <td className="px-4 py-3">
+                  Check the apartment, unit, postal code and access details with the sender. Follow the
+                  carrier&rsquo;s process for supplying the correction.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Signature or recipient unavailable</th>
+                <td className="px-4 py-3">
+                  Read the delivery notice and available options. Arrange receipt, redelivery or collection
+                  as instructed for that shipment.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Clearance information requested</th>
+                <td className="px-4 py-3">
+                  Identify which documents are missing and who can provide them. Ask the sender to help
+                  with shipment paperwork, and use the carrier&rsquo;s official channel to respond.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-4 py-3 font-medium text-gray-900">Ready to collect</th>
+                <td className="px-4 py-3">
+                  Confirm the location, collection time, identification requirements and pickup deadline
+                  before travelling.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <P>
+          Two easily missed details illustrate why the reason matters. FedEx Canada lists missing apartment
+          or buzzer information among causes of an{' '}
+          <a
+            href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/package-status/operational-delay.html"
+            className="text-blue-700 underline"
+          >
+            operational delay
+          </a>
+          . Its{' '}
+          <a
+            href="https://www.fedex.com/en-ca/contact-us/faq/track-packages/package-status/clearance-delay.html"
+            className="text-blue-700 underline"
+          >
+            clearance-delay guidance
+          </a>{' '}
+          lists incomplete or missing paperwork and says FedEx may contact the person able to supply it.
+          Repeatedly refreshing the page cannot supply either a buzzer code or an invoice.
+        </P>
+
+        <H2>What to have ready before contacting the carrier</H2>
+        <P>
+          Keep the full tracking number, latest event text and timestamp, delivery estimate, and sender&rsquo;s
+          name together. If you are unsure which carrier owns the number, use our{' '}
+          <Link href="/blog/tracking-number-format-ups-dhl-fedex-canada-post" className="text-blue-700 underline">
+            tracking-number format guide
+          </Link>{' '}
+          to find the right starting point.
+        </P>
+        <P>
+          Ask a specific question: &ldquo;Tracking says address information is missing. Which detail is
+          needed, who can submit it, and what happens after it is corrected?&rdquo; That gives the conversation
+          a clearer purpose than asking only why a parcel is late. Save any case number and follow-up date
+          the carrier provides.
+        </P>
+        <P>
+          Involve the seller or supplier when the missing information concerns the order, shipping label or
+          contents. If the shipment is explicitly returning to the sender, contact that sender about the next
+          step. An old delivery estimate is not evidence that a return has been stopped.
+        </P>
+
+        <H2>How long does a delivery exception last?</H2>
+        <P>
+          The phrase does not provide a countdown. UPS says the delivery date may change; FedEx distinguishes
+          several causes that need different responses. Use the latest estimate and the carrier&rsquo;s
+          instructions for the particular service. Avoid assuming every exception clears in 24 or 48 hours.
+        </P>
+        <P>
+          Respond promptly when information is requested. When no action is requested, check for the next
+          event or revised date. If that date passes, the reason remains unclear, or a promised follow-up does
+          not happen, contact the carrier and sender. If there is simply a gap between scans with no exception
+          reported, our guide to{' '}
+          <Link href="/blog/why-tracking-number-is-not-updating" className="text-blue-700 underline">
+            tracking that stops updating
+          </Link>{' '}
+          covers that situation.
+        </P>
+
+        <H2>Keep the shipment visible while you follow up</H2>
+        <P>
+          CargoPax keeps supported carrier links, tracking numbers, journey milestones and estimated delivery
+          dates in one shared list. Forward a shipping email to your CargoPax address or add the carrier link,
+          then give the parcel a useful name, such as &ldquo;office replacement router&rdquo;.
+        </P>
+        <P>
+          A shipment gets an initial check when it is added. Use <strong>Refresh all</strong> to request fresh
+          checks for undelivered shipments on supported carriers. Open the saved carrier link for the complete
+          exception explanation and any action required: CargoPax&rsquo;s journey view summarizes milestones
+          and dates, and does not reproduce every carrier event or resolve delivery exceptions.
+        </P>
+        <P>
+          If CargoPax shows &ldquo;Could not update&rdquo;, that means its tracking check failed. It does not
+          establish that the carrier reported a delivery exception. Open the carrier page to check the parcel
+          directly. See{' '}
+          <Link href="/how-it-works" className="text-blue-700 underline">how CargoPax works</Link>{' '}
+          or build a{' '}
+          <Link href="/blog/shared-package-tracking-workflow-for-small-teams" className="text-blue-700 underline">
+            shared receiving workflow for your team
+          </Link>
+          .
+        </P>
+      </>
+    )
+  },
+  {
     slug: 'tracking-number-format-ups-dhl-fedex-canada-post',
     title: 'Tracking number formats: UPS, DHL, FedEx and Canada Post',
     seoTitle: 'Tracking number formats: UPS, DHL, FedEx & Canada Post',
@@ -303,7 +919,7 @@ export const posts: Post[] = [
     description:
       'A tracking number can stop updating while a package is still moving. Learn why scans lag, labels appear early and how CargoPax keeps watch.',
     published: '2026-09-04',
-    modified: '2026-09-04',
+    modified: '2026-09-08',
     readingMinutes: 9,
     category: 'Tracking help',
     audience: 'Anyone waiting on a package that appears stuck',
@@ -455,6 +1071,13 @@ export const posts: Post[] = [
           Treat &ldquo;Delivered&rdquo; as the start of the receiving check. Look at the carrier&rsquo;s timestamp,
           photo or location note, then check entrances, mailrooms, lockers, neighbours and colleagues. CargoPax
           records the carrier&rsquo;s milestone; it is not proof that the parcel reached the final person.
+        </P>
+        <P>
+          If those checks do not locate it, follow our Canadian checklist for a{' '}
+          <Link href="/blog/package-delivered-but-not-received-canada" className="text-blue-700 underline">
+            package marked delivered but not received
+          </Link>{' '}
+          to gather the delivery evidence and find the right reporting process.
         </P>
 
         <H2>How CargoPax keeps a mixed carrier list current</H2>
