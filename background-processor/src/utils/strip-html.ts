@@ -91,7 +91,7 @@ const BOILERPLATE_PATTERNS: RegExp[] = [
   /^received a text, call or email that seems suspicious/i
 ];
 
-function decodeEntities(text: string): string {
+export function decodeEntities(text: string): string {
   return text
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')

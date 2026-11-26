@@ -11,8 +11,9 @@ import { stripHtml } from '../utils/strip-html.js';
 const analyzer = new TrackerHtmlAnalyzer();
 
 // The original processEmailsForever: for each forwarded email, find the
-// carrier links with tracking numbers, name the shipment from the email,
-// start a tracker per link, and mark the email processed.
+// carrier links with tracking numbers (or, in a store's email that has no
+// carrier link, the number printed in the body), name the shipment from the
+// email, start a tracker per shipment, and mark the email processed.
 export async function runEmailProcessingJob(): Promise<void> {
   let messages;
   try {
@@ -26,10 +27,14 @@ export async function runEmailProcessingJob(): Promise<void> {
     try {
       const content = await getEmailMessageContent(message.tenantId, message.messageId);
       const links = extractTrackableLinks(content.text, content.html);
-      console.log(`[Email Processing] "${content.subject}" from ${content.from}: ${links.length} trackable link(s)`);
+      const fromBody = links.filter(l => !l.url).length;
+      console.log(
+        `[Email Processing] "${content.subject}" from ${content.from}: ${links.length} trackable link(s)` +
+        (fromBody > 0 ? ` (${fromBody} read from the body text)` : '')
+      );
 
       const trackerIds: string[] = [];
-      let note = links.length === 0 ? 'no carrier tracking links found' : '';
+      let note = links.length === 0 ? 'no carrier tracking links or numbers found' : '';
 
       if (links.length > 0) {
         let label = null;
@@ -42,14 +47,16 @@ export async function runEmailProcessingJob(): Promise<void> {
 
         for (let i = 0; i < links.length; i++) {
           const link = links[i];
-          const trackerId = await startTrackingShipment({
+          const shared = {
             tenantId: message.tenantId,
-            url: link.url,
-            shipmentCompany: link.company,
-            trackingNumber: link.trackingNumber,
             label: formatLabel(label, i, links.length),
             messageId: message.messageId
-          });
+          };
+          const trackerId = await startTrackingShipment(
+            link.url
+              ? { ...shared, url: link.url, shipmentCompany: link.company, trackingNumber: link.trackingNumber }
+              : { ...shared, input: link.trackingNumber, company: link.company }
+          );
           if (trackerId) {
             trackerIds.push(trackerId);
             console.log(`[Email Processing] tracking ${link.company} ${link.trackingNumber} as ${trackerId}`);

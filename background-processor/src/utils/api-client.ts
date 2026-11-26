@@ -130,14 +130,18 @@ export interface EmailMessageContent {
   html: string;
 }
 
-export interface StartTrackingShipmentCommand {
+// A carrier link found in the email is sent as it was found. A number read
+// out of the body text has no link: it goes as `input` + `company`, the
+// same shape the dashboard's tracking box sends, and the app builds the
+// carrier's tracking url (one table of those, in the app).
+export type StartTrackingShipmentCommand = {
   tenantId: string;
-  url: string;
-  shipmentCompany: DeliveryCompany;
-  trackingNumber: string;
   label?: string;
   messageId: string;
-}
+} & (
+  | { url: string; shipmentCompany: DeliveryCompany; trackingNumber: string }
+  | { input: string; company: DeliveryCompany }
+);
 
 export async function getEmailMessagesToProcess(): Promise<EmailMessageToProcess[]> {
   const data = await get<{ messages: EmailMessageToProcess[] }>('/api/queries/email-messages-to-process');
