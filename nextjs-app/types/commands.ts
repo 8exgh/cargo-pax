@@ -111,6 +111,10 @@ export interface MarkEmailMessageAsProcessedCommand {
   note: string;
 }
 
+export interface RequestEmailMessageReprocessingCommand {
+  messageId: string;
+}
+
 export interface RecordMailboxProvisionedCommand {
   localPart: string;
   domain: string;

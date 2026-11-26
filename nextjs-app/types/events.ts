@@ -31,6 +31,7 @@ export type EventType =
   // emails forwarded to the mailbox
   | 'email_message_received'
   | 'email_message_processed'
+  | 'email_message_reprocessing_requested'
   // groups
   | 'group_created'
   | 'shipment_tracker_assigned_to_group'
@@ -187,6 +188,12 @@ export interface EmailMessageProcessedData {
   messageId: string;
   trackerIds: string[];
   note: string;
+}
+
+// Puts a processed email back in the processor's queue (see
+// handleRequestEmailMessageReprocessing)
+export interface EmailMessageReprocessingRequestedData {
+  messageId: string;
 }
 
 export interface GroupCreatedData {

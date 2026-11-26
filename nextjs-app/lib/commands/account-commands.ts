@@ -26,6 +26,7 @@ import {
   RecordPushNotificationSentCommand,
   RegisterWebPushSubscriptionCommand,
   RemoveWebPushSubscriptionCommand,
+  RequestEmailMessageReprocessingCommand,
   RequestPasswordResetCommand,
   StartTrackingShipmentCommand,
   UpdateTrackingShipmentLabelCommand,
@@ -445,6 +446,28 @@ export function handleMarkEmailMessageAsProcessed(tenantId: string, command: Mar
     trackerIds: command.trackerIds,
     note: command.note
   });
+}
+
+/* Puts a forwarded email back in the processor's queue: the way an email
+   the processor could not read when it arrived gets read again once the
+   processor has learned its shape. Only an email that was processed
+   without tracking anything can go back, so nothing is ever tracked twice.
+   Returns false when the email is already waiting to be processed. */
+export function handleRequestEmailMessageReprocessing(tenantId: string, command: RequestEmailMessageReprocessingCommand): boolean {
+  const { state, version } = load(tenantId);
+  const message = state.emailMessages.find(m => m.messageId === command.messageId);
+  if (!message) {
+    throw new Error('Unknown email message');
+  }
+  if (!message.processed) {
+    return false;
+  }
+  if (message.trackerIds.length > 0) {
+    throw new Error('Email message already produced trackers');
+  }
+
+  append(tenantId, version, 'email_message_reprocessing_requested', { messageId: command.messageId });
+  return true;
 }
 
 /* ------------------------------------------------------------------ */

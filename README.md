@@ -170,7 +170,7 @@ original backend where the concept exists there):
 | Organization | `organization_named`, `organization_logo_set` (+ blob), `organization_logo_removed`, `member_invited`, `member_role_changed`, `member_removed`, `invitation_email_sent` |
 | Account / auth | `account_created`, `account_verification_code_issued`, `account_verification_email_sent`, `account_verified`, `password_reset_requested` / `_email_sent` / `_completed`, `owner_notified` |
 | Address + mailbox | `cargo_pax_email_identifier_assigned`, `mailbox_provisioned`, `mailbox_provision_failed`, `mailbox_deleted`, `welcome_email_sent` |
-| Forwarded emails | `email_message_received` (+ blob), `email_message_processed` |
+| Forwarded emails | `email_message_received` (+ blob), `email_message_processed`, `email_message_reprocessing_requested` |
 | Groups | `group_created`, `shipment_tracker_assigned_to_group` |
 | Trackers | `shipment_tracking_started`, `shipment_tracking_label_changed`, `shipment_tracking_refresh_requested`, `shipment_tracker_refresh_request_completed`, `shipment_label_created`, `shipment_on_the_way`, `shipment_out_for_delivery`, `shipment_estimated_delivery_date_changed`, `shipment_delivered`, `shipment_tracker_error_parsing_website_occurred`, `shipment_tracker_error_cleared`, `shipment_tracker_deleted` |
 | Notifications | `email_notification_sent` (clears the tracker's pending changes) |
@@ -378,6 +378,7 @@ npm test     # carrier mapping, tracking-number heuristic, email link extraction
 - `POST /api/commands/record-email-message-received`
 - `POST /api/commands/start-tracking-shipment` — with `tenantId`, carrier, tracking number, label, `messageId`
 - `POST /api/commands/mark-email-message-as-processed`
+- `POST /api/commands/reprocess-email-message` — `{ tenantId, messageId }`: operator command that sends a forwarded email which tracked nothing back through the processor (409 when it already produced trackers)
 - `POST /api/commands/update-tracking-shipment-status`
 
 ### Queries

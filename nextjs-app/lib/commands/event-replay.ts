@@ -226,6 +226,15 @@ export function replayEvents(events: Event[]): AccountState {
         break;
       }
 
+      case 'email_message_reprocessing_requested': {
+        const message = state.emailMessages.find(m => m.messageId === data.messageId);
+        if (message) {
+          message.processed = false;
+          message.trackerIds = [];
+        }
+        break;
+      }
+
       case 'group_created':
         state.groups.push({ groupId: data.groupId, name: data.name });
         break;
