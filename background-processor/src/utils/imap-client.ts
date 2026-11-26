@@ -61,6 +61,14 @@ export async function fetchNewMessages(target: PollTarget): Promise<InboundMessa
     logger: false
   });
 
+  // Once connected, imapflow reports a dropped socket as an 'error' event,
+  // and an emitter with no 'error' listener throws: one timed-out read took
+  // the whole processor down. The command in flight rejects by itself, so
+  // this inbox's poll fails and the loop carries on.
+  client.on('error', (error: Error) => {
+    console.error(`[Mailbox Poll] ${target.address} connection error: ${error.message}`);
+  });
+
   await client.connect();
   const found: InboundMessage[] = [];
   try {
@@ -105,7 +113,9 @@ export async function fetchNewMessages(target: PollTarget): Promise<InboundMessa
       lock.release();
     }
   } finally {
-    await client.logout().catch(() => undefined);
+    // A logout that fails leaves the socket open; close it rather than let
+    // it time out minutes later
+    await client.logout().catch(() => client.close());
   }
   return found;
 }
