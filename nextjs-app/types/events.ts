@@ -39,6 +39,7 @@ export type EventType =
   | 'shipment_tracking_started'
   | 'shipment_tracking_label_changed'
   | 'shipment_tracking_refresh_requested'
+  | 'shipment_tracking_given_up'
   | 'shipment_tracker_refresh_request_completed'
   | 'shipment_label_created'
   | 'shipment_on_the_way'
@@ -62,7 +63,9 @@ export type ShipmentChangeType =
   | 'shipmentOnTheWay'
   | 'shipmentEstimatedDeliveryDateChanged'
   | 'shipmentOutForDelivery'
-  | 'shipmentDelivered';
+  | 'shipmentDelivered'
+  // not delivered after the give-up period: the scheduled checks stopped
+  | 'trackingGivenUp';
 
 export interface ShipmentChange {
   changeType: ShipmentChangeType;
@@ -310,6 +313,14 @@ export interface Tracker {
   refreshRequested: RefreshRequest | null;
   errorMessage: string | null;
   startedAt: number;
+  // When the carrier was last checked (a refresh completed), and how many
+  // checks in a row have failed since the last one that worked. The
+  // scheduled re-checks are timed from these (lib/tracking/status-check-schedule.ts).
+  lastCheckedAt: number | null;
+  consecutiveCheckErrors: number;
+  // Set when the shipment was still undelivered at the end of the give-up
+  // period: scheduled checks stop (Refresh on the dashboard still works)
+  givenUp: { at: number; afterDays: number } | null;
   // Status changes not yet emailed to the user
   pendingChanges: ShipmentChange[];
   // ...and not yet pushed. Tracked separately so a failure on one channel

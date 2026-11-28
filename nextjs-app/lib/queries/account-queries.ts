@@ -3,6 +3,7 @@ import { getTenantIds, getUsersByTenant } from '@/lib/db/system';
 import { replayEvents } from '@/lib/commands/event-replay';
 import { accountAggregateId } from '@/lib/commands/account-commands';
 import { COMPANY_LABELS, deliveryCompanyForUrl } from '@/lib/tracking/carrier';
+import { getStatusCheckPolicy, giveUpAfterDays, isDueForStatusCheck, shouldGiveUp } from '@/lib/tracking/status-check-schedule';
 import { AccountState, Tracker } from '@/types/events';
 import {
   AccountView,
@@ -89,7 +90,8 @@ function toTrackerView(t: Tracker): TrackerView {
     autoRefresh,
     refreshInProgress: autoRefresh && t.refreshRequested !== null,
     errorMessage: t.errorMessage,
-    startedAt: t.startedAt
+    startedAt: t.startedAt,
+    givenUpAfterDays: t.givenUp?.afterDays ?? null
   };
 }
 
@@ -337,6 +339,51 @@ export function getOwnerNotificationsToSend(): OwnerNotificationTask[] {
 // Trackers with status changes the user hasn't been told about. A tracker
 // still waiting on a scrape is skipped so "started + label created + on the
 // way + estimate" go out as one email once the first read completes.
+export interface ScheduledStatusCheckTask {
+  tenantId: string;
+  trackerId: string;
+}
+
+export interface TrackerToGiveUpOnTask extends ScheduledStatusCheckTask {
+  afterDays: number;
+}
+
+// The trackers the schedule applies to: accounts that can be told about a
+// change, and urls the processor is allowed to open (a refresh request
+// nobody can fulfil would hold the tracker's notifications back forever).
+function scheduledTrackers(): Array<{ tenantId: string; tracker: Tracker }> {
+  const found: Array<{ tenantId: string; tracker: Tracker }> = [];
+  for (const { tenantId, state } of accountStates()) {
+    if (!state.verified) {
+      continue;
+    }
+    for (const tracker of state.trackers) {
+      if (isAllowedTrackingUrl(tracker.url)) {
+        found.push({ tenantId, tracker });
+      }
+    }
+  }
+  return found;
+}
+
+// Undelivered trackers whose carrier page is due another look (see
+// lib/tracking/status-check-schedule.ts)
+export function getTrackersDueForStatusCheck(now: number = Date.now()): ScheduledStatusCheckTask[] {
+  const policy = getStatusCheckPolicy();
+  return scheduledTrackers()
+    .filter(({ tracker }) => isDueForStatusCheck(tracker, now, policy))
+    .map(({ tenantId, tracker }) => ({ tenantId, trackerId: tracker.trackerId }));
+}
+
+// Trackers still undelivered at the end of the give-up period
+export function getTrackersToGiveUpOn(now: number = Date.now()): TrackerToGiveUpOnTask[] {
+  const policy = getStatusCheckPolicy();
+  const afterDays = giveUpAfterDays(policy);
+  return scheduledTrackers()
+    .filter(({ tracker }) => shouldGiveUp(tracker, now, policy))
+    .map(({ tenantId, tracker }) => ({ tenantId, trackerId: tracker.trackerId, afterDays }));
+}
+
 export function getShipmentNotificationsToSend(): ShipmentNotificationTask[] {
   const tasks: ShipmentNotificationTask[] = [];
   for (const { tenantId, state } of accountStates()) {
@@ -356,7 +403,8 @@ export function getShipmentNotificationsToSend(): ShipmentNotificationTask[] {
         companyLabel: COMPANY_LABELS[tracker.deliveryCompany] ?? COMPANY_LABELS.unknown,
         trackingNumber: tracker.trackingNumber,
         changes: [...tracker.pendingChanges],
-        errorMessage: tracker.errorMessage
+        errorMessage: tracker.errorMessage,
+        givenUpAfterDays: tracker.givenUp?.afterDays ?? null
       });
     }
   }
@@ -412,6 +460,7 @@ export function getPushNotificationsToSend(): PushNotificationTask[] {
         companyLabel: COMPANY_LABELS[tracker.deliveryCompany] ?? COMPANY_LABELS.unknown,
         trackingNumber: tracker.trackingNumber,
         changes: [...tracker.pendingPushChanges],
+        givenUpAfterDays: tracker.givenUp?.afterDays ?? null,
         subscriptions: state.pushSubscriptions.map(p => ({ endpoint: p.endpoint, p256dh: p.p256dh, auth: p.auth }))
       });
     }

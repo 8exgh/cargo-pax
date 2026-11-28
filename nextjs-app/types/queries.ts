@@ -26,6 +26,9 @@ export interface TrackerView {
   refreshInProgress: boolean;
   errorMessage: string | null;
   startedAt: number;
+  // Set when the shipment was still undelivered after this many days and
+  // the scheduled checks stopped
+  givenUpAfterDays: number | null;
 }
 
 export interface GroupView {
@@ -170,6 +173,8 @@ export interface ShipmentNotificationTask {
   trackingNumber: string;
   changes: ShipmentChange[];
   errorMessage: string | null;
+  // set when the tracker was given up on (see status-check-schedule.ts)
+  givenUpAfterDays: number | null;
 }
 
 export interface PushSubscriptionView {
@@ -193,6 +198,7 @@ export interface PushNotificationTask {
   companyLabel: string;
   trackingNumber: string;
   changes: ShipmentChange[];
+  givenUpAfterDays: number | null;
   subscriptions: PushSubscriptionView[];
 }
 

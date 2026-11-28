@@ -263,6 +263,9 @@ export function replayEvents(events: Event[]): AccountState {
           refreshRequested: null,
           errorMessage: null,
           startedAt: event.timestamp,
+          lastCheckedAt: null,
+          consecutiveCheckErrors: 0,
+          givenUp: null,
           pendingChanges: [],
           pendingPushChanges: []
         };
@@ -285,9 +288,21 @@ export function replayEvents(events: Event[]): AccountState {
         break;
       }
 
+      case 'shipment_tracking_given_up': {
+        const tracker = findTracker(state, data.trackerId);
+        if (tracker) {
+          tracker.givenUp = { at: event.timestamp, afterDays: data.afterDays };
+          addPendingChange(tracker, 'trackingGivenUp', isoDate(event.timestamp));
+        }
+        break;
+      }
+
       case 'shipment_tracker_refresh_request_completed': {
         const tracker = findTracker(state, data.trackerId);
-        if (tracker) tracker.refreshRequested = null;
+        if (tracker) {
+          tracker.refreshRequested = null;
+          tracker.lastCheckedAt = event.timestamp;
+        }
         break;
       }
 
@@ -338,13 +353,19 @@ export function replayEvents(events: Event[]): AccountState {
 
       case 'shipment_tracker_error_parsing_website_occurred': {
         const tracker = findTracker(state, data.trackerId);
-        if (tracker) tracker.errorMessage = data.errorMessage;
+        if (tracker) {
+          tracker.errorMessage = data.errorMessage;
+          tracker.consecutiveCheckErrors += 1;
+        }
         break;
       }
 
       case 'shipment_tracker_error_cleared': {
         const tracker = findTracker(state, data.trackerId);
-        if (tracker) tracker.errorMessage = null;
+        if (tracker) {
+          tracker.errorMessage = null;
+          tracker.consecutiveCheckErrors = 0;
+        }
         break;
       }
 

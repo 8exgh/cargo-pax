@@ -39,9 +39,11 @@ export function accountAggregateId(tenantId: string): string {
   return tenantId;
 }
 
-// Same priority for every refresh, as in the original; the queue is then
-// oldest-first.
+// A refresh someone asked for (a new tracker, the Refresh button). The
+// queue is highest priority first, then oldest-first.
 export const REFRESH_PRIORITY = 3;
+// A scheduled re-check nobody is waiting on: behind anything a person asked for
+export const SCHEDULED_REFRESH_PRIORITY = 1;
 
 // Parsed email bodies are capped so one huge forward cannot bloat the store
 export const MAX_EMAIL_BODY_CHARS = 400_000;
@@ -575,6 +577,34 @@ export function handleRefreshTrackers(tenantId: string): number {
     requested += 1;
   }
   return requested;
+}
+
+/* The scheduled re-check of one tracker (lib/jobs.ts decides which are
+   due). Returns false when there is nothing to ask for any more: the
+   tracker was deleted or delivered meanwhile, or a refresh is already
+   waiting. */
+export function handleRequestScheduledStatusCheck(tenantId: string, trackerId: string): boolean {
+  const { state, version } = load(tenantId);
+  const tracker = state.trackers.find(t => t.trackerId === trackerId);
+  if (!tracker || tracker.deliveredOnDate || tracker.refreshRequested) {
+    return false;
+  }
+  append(tenantId, version, 'shipment_tracking_refresh_requested', { trackerId, priority: SCHEDULED_REFRESH_PRIORITY });
+  return true;
+}
+
+/* Stops the scheduled checks of a shipment that is still undelivered at
+   the end of the give-up period. The event carries a pending change, so
+   the account is emailed and pushed about it like any other change.
+   Returns false when there is nothing to give up on any more. */
+export function handleGiveUpOnTracker(tenantId: string, trackerId: string, afterDays: number): boolean {
+  const { state, version } = load(tenantId);
+  const tracker = state.trackers.find(t => t.trackerId === trackerId);
+  if (!tracker || tracker.deliveredOnDate || tracker.givenUp) {
+    return false;
+  }
+  append(tenantId, version, 'shipment_tracking_given_up', { trackerId, afterDays });
+  return true;
 }
 
 // Outcome of one scrape. The refresh is always completed; each date that

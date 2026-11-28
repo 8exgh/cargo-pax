@@ -172,7 +172,7 @@ original backend where the concept exists there):
 | Address + mailbox | `cargo_pax_email_identifier_assigned`, `mailbox_provisioned`, `mailbox_provision_failed`, `mailbox_deleted`, `welcome_email_sent` |
 | Forwarded emails | `email_message_received` (+ blob), `email_message_processed`, `email_message_reprocessing_requested` |
 | Groups | `group_created`, `shipment_tracker_assigned_to_group` |
-| Trackers | `shipment_tracking_started`, `shipment_tracking_label_changed`, `shipment_tracking_refresh_requested`, `shipment_tracker_refresh_request_completed`, `shipment_label_created`, `shipment_on_the_way`, `shipment_out_for_delivery`, `shipment_estimated_delivery_date_changed`, `shipment_delivered`, `shipment_tracker_error_parsing_website_occurred`, `shipment_tracker_error_cleared`, `shipment_tracker_deleted` |
+| Trackers | `shipment_tracking_started`, `shipment_tracking_label_changed`, `shipment_tracking_refresh_requested`, `shipment_tracker_refresh_request_completed`, `shipment_tracking_given_up`, `shipment_label_created`, `shipment_on_the_way`, `shipment_out_for_delivery`, `shipment_estimated_delivery_date_changed`, `shipment_delivered`, `shipment_tracker_error_parsing_website_occurred`, `shipment_tracker_error_cleared`, `shipment_tracker_deleted` |
 | Notifications | `email_notification_sent` (clears the tracker's pending changes) |
 
 `lib/commands/event-replay.ts` folds the stream; `lib/commands/account-commands.ts`
@@ -188,8 +188,9 @@ page is a no-op apart from completing the refresh.
 then the side effect, then the marker event. `pumpJobs()` runs after
 register, resend, forgot-password, an address change, a status update from
 the processor, and on every processor poll of `/api/queries/refresh-requests`.
-Jobs: verification email, inbox provisioning and retired-inbox deletion
-(Migadu), welcome email, owner notification (sbennett@8examples.com),
+Jobs: the status-check schedule (below), verification email, inbox
+provisioning and retired-inbox deletion (Migadu), welcome email, owner
+notification (sbennett@8examples.com),
 shipment-update emails (one per tracker with every change since the last,
 held until the tracker's scrape completes), password reset email.
 
@@ -244,6 +245,19 @@ Two services, lifted from `8examples`:
   "Before production" below.
 
 `EMAIL_TEST_MODE=1` logs emails and fakes mailbox creation for local dev.
+
+### Scheduled status checks
+
+A tracker is checked when it is started and whenever someone presses
+Refresh, and then on a schedule (`lib/tracking/status-check-schedule.ts`,
+run from the pump): every undelivered shipment is re-checked every
+`STATUS_CHECK_INTERVAL_MINUTES` (default 2 hours), twice as long after each
+failed check in a row (at most 16 hours), at a lower queue priority than
+anything a person asked for. Whatever a check changes is emailed and pushed.
+A shipment still undelivered `STATUS_CHECK_GIVE_UP_DAYS` (default 40) after
+tracking started is given up on: `shipment_tracking_given_up` stops the
+schedule and carries a change, so the account gets a "Stopped tracking"
+email and push. Refresh keeps working afterwards.
 
 ### Tracker refresh (OpenAI + Puppeteer)
 

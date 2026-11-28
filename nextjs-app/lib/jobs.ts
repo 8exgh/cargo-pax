@@ -12,10 +12,13 @@ import {
   getPasswordResetEmailsToSend,
   getPasswordResetToken,
   getShipmentNotificationsToSend,
+  getTrackersDueForStatusCheck,
+  getTrackersToGiveUpOn,
   getVerificationEmailsToSend,
   getWelcomeEmailsToSend
 } from '@/lib/queries/account-queries';
 import {
+  handleGiveUpOnTracker,
   handleRecordEmailNotificationSent,
   handleRecordMailboxDeleted,
   handleRecordMailboxProvisionFailed,
@@ -24,7 +27,8 @@ import {
   handleRecordOwnerNotified,
   handleRecordPasswordResetEmailSent,
   handleRecordVerificationEmailSent,
-  handleRecordWelcomeEmailSent
+  handleRecordWelcomeEmailSent,
+  handleRequestScheduledStatusCheck
 } from '@/lib/commands/account-commands';
 import { ShipmentChange, ShipmentChangeType } from '@/types/events';
 import { notificationTitle, pushConfigured, sendPush } from '@/lib/push';
@@ -73,6 +77,8 @@ async function runJobs(): Promise<void> {
   await sendWelcomeEmails();
   await sendInvitationEmails();
   await notifyOwnerOfSignups();
+  // Before the two notification jobs, so a give-up notice goes out in this pump
+  runStatusCheckSchedule();
   await sendShipmentNotifications();
   await sendPushNotifications();
   await sendPasswordResetEmails();
@@ -288,11 +294,48 @@ const CHANGE_WORDING: Record<ShipmentChangeType, string> = {
   shipmentOnTheWay: 'On the way',
   shipmentEstimatedDeliveryDateChanged: 'Estimated delivery',
   shipmentOutForDelivery: 'Out for delivery',
-  shipmentDelivered: 'Delivered'
+  shipmentDelivered: 'Delivered',
+  trackingGivenUp: 'Stopped checking'
 };
 
-function describeChanges(changes: ShipmentChange[]): string[] {
-  return changes.map(c => `- ${CHANGE_WORDING[c.changeType] ?? c.changeType}: ${c.date}`);
+/* Undelivered shipments get their carrier page read again on a schedule
+   (lib/tracking/status-check-schedule.ts). This queues the ones that are
+   due - the processor picks the request up on its next poll, and whatever
+   changed is emailed and pushed by the two jobs below once it reports -
+   and gives up on the ones still undelivered at the end of the give-up
+   period, which is itself a change the account is told about. */
+function runStatusCheckSchedule(): void {
+  for (const task of getTrackersToGiveUpOn()) {
+    try {
+      if (handleGiveUpOnTracker(task.tenantId, task.trackerId, task.afterDays)) {
+        log.info(`Gave up on ${task.trackerId}: not delivered after ${task.afterDays} days`);
+      }
+    } catch (error: any) {
+      log.error(`Giving up on ${task.trackerId} failed:`, error);
+    }
+  }
+  for (const task of getTrackersDueForStatusCheck()) {
+    try {
+      if (handleRequestScheduledStatusCheck(task.tenantId, task.trackerId)) {
+        log.info(`Scheduled status check requested for ${task.trackerId}`);
+      }
+    } catch (error: any) {
+      log.error(`Scheduled status check for ${task.trackerId} failed:`, error);
+    }
+  }
+}
+
+function days(count: number): string {
+  return `${count} day${count === 1 ? '' : 's'}`;
+}
+
+function describeChanges(changes: ShipmentChange[], givenUpAfterDays: number | null): string[] {
+  return changes.map(c => {
+    const wording = c.changeType === 'trackingGivenUp' && givenUpAfterDays !== null
+      ? `Stopped checking, not delivered after ${days(givenUpAfterDays)}`
+      : CHANGE_WORDING[c.changeType] ?? c.changeType;
+    return `- ${wording}: ${c.date}`;
+  });
 }
 
 // One email per tracker with everything that changed since the last one
@@ -303,14 +346,19 @@ async function sendShipmentNotifications(): Promise<void> {
   for (const task of getShipmentNotificationsToSend()) {
     try {
       const delivered = task.changes.some(c => c.changeType === 'shipmentDelivered');
+      const givenUp = !delivered && task.changes.some(c => c.changeType === 'trackingGivenUp');
       const sent = await sendEmail({
         to: task.email,
-        subject: delivered ? `Delivered: ${task.label}` : `Shipment update: ${task.label}`,
+        subject: delivered ? `Delivered: ${task.label}` : givenUp ? `Stopped tracking: ${task.label}` : `Shipment update: ${task.label}`,
         text: [
           `Update for "${task.label}" (${task.companyLabel}${task.trackingNumber ? ` ${task.trackingNumber}` : ''}):`,
           '',
-          ...describeChanges(task.changes),
-          ...(task.errorMessage ? ['', `We could not read the carrier page just now (${task.errorMessage}); we will keep trying when you refresh.`] : []),
+          ...describeChanges(task.changes, task.givenUpAfterDays),
+          ...(givenUp ? [
+            '',
+            `The carrier still does not show this shipment as delivered${task.givenUpAfterDays !== null ? ` ${days(task.givenUpAfterDays)} after we started tracking it` : ''}, so we have stopped checking it automatically. You can still check it with Refresh on the dashboard, or delete it there.`
+          ] : []),
+          ...(task.errorMessage ? ['', `We could not read the carrier page just now (${task.errorMessage}); we will keep checking and email you when it changes.`] : []),
           '',
           `Tracking page: ${task.url}`,
           `All your shipments: ${getAppBaseUrl()}/dashboard`
@@ -335,9 +383,10 @@ async function sendPushNotifications(): Promise<void> {
   }
   for (const task of getPushNotificationsToSend()) {
     const delivered = task.changes.some(c => c.changeType === 'shipmentDelivered');
-    const lines = describeChanges(task.changes).map(l => l.replace(/^- /, ''));
+    const givenUp = !delivered && task.changes.some(c => c.changeType === 'trackingGivenUp');
+    const lines = describeChanges(task.changes, task.givenUpAfterDays).map(l => l.replace(/^- /, ''));
     const payload = {
-      title: notificationTitle(delivered, task.label),
+      title: givenUp ? `Stopped tracking: ${task.label}` : notificationTitle(delivered, task.label),
       body: lines.join('\n'),
       tag: task.trackerId
     };

@@ -430,6 +430,11 @@ function TrackerRow({
               Automatic updates are not available for this site yet; check the link for status.
             </div>
           )}
+          {tracker.givenUpAfterDays !== null && !tracker.isDelivered && (
+            <div className="text-sm text-amber-700 mt-1">
+              Not delivered after {tracker.givenUpAfterDays} {tracker.givenUpAfterDays === 1 ? 'day' : 'days'}, so automatic checks have stopped. Refresh to check it again.
+            </div>
+          )}
           {tracker.errorMessage && (
             <div className="text-sm text-red-600 mt-1">Could not update: {tracker.errorMessage}</div>
           )}
