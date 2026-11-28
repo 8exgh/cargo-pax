@@ -250,10 +250,16 @@ Two services, lifted from `8examples`:
 
 A tracker is checked when it is started and whenever someone presses
 Refresh, and then on a schedule (`lib/tracking/status-check-schedule.ts`,
-run from the pump): every undelivered shipment is re-checked every
-`STATUS_CHECK_INTERVAL_MINUTES` (default 2 hours), twice as long after each
-failed check in a row (at most 16 hours), at a lower queue priority than
-anything a person asked for. Whatever a check changes is emailed and pushed.
+run from the pump): every undelivered shipment is re-checked once a day
+(`STATUS_CHECK_INTERVAL_MINUTES`, default 1440), and every hour
+(`STATUS_CHECK_DELIVERY_DAY_INTERVAL_MINUTES`, default 60) on the day it is
+expected to be delivered - the carrier's estimated delivery date, or the
+day it went out for delivery - so "out for delivery" and "delivered" arrive
+promptly. The date has no time zone, so that day runs 08:00 UTC to 08:00
+UTC the next morning (midnight to midnight Pacific). A failed check is
+retried sooner than a day: 2h, 4h, 8h, 16h after each failure in a row,
+then daily. Scheduled checks queue at a lower priority than anything a
+person asked for. Whatever a check changes is emailed and pushed.
 A shipment still undelivered `STATUS_CHECK_GIVE_UP_DAYS` (default 40) after
 tracking started is given up on: `shipment_tracking_given_up` stops the
 schedule and carries a change, so the account gets a "Stopped tracking"
