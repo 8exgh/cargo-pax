@@ -1,13 +1,54 @@
 import Link from 'next/link';
+import PhoneNotifications from '@/components/marketing/PhoneNotifications';
 import { JsonLd, organizationSchema, pageMetadata, webSiteSchema } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/',
   title: 'CargoPax: parcel tracking from your shipping emails',
   description:
-    'Forward a shipping email to your own @cargopax.ca address. Track UPS, FedEx, USPS, DHL, Canada Post and Purolator parcels in one shared view.',
+    'Forward a shipping email to your own @cargopax.ca address and get a phone notification when the parcel ships, goes out for delivery and arrives. UPS, FedEx, USPS, DHL, Canada Post and Purolator in one shared view.',
   keywords: ['email package tracking', 'shared package tracking', 'multi-carrier parcel tracker']
 });
+
+const WITHOUT = [
+  'Dig the tracking number out of every order email',
+  'Keep a tab open for each carrier: UPS, Canada Post, USPS, FedEx…',
+  'Refresh to find out whether today is the day',
+  'Miss the knock because nobody knew it was out for delivery',
+  'Ask around the office whether the parcel came'
+];
+
+const WITH = [
+  'Forward the email. The tracking number is found for you',
+  'Every parcel from every carrier on one page',
+  'Checked for you every day, and every hour on delivery day',
+  'A notification on your phone when it is out for delivery',
+  'Everyone in your organization sees the same list'
+];
+
+const DASHBOARD_POINTS = [
+  {
+    title: 'Where each parcel is, at a glance',
+    body: 'Label created, on the way, out for delivery, delivered, with the date of each step and the carrier’s estimated delivery date.'
+  },
+  {
+    title: 'One page for every carrier',
+    body: 'UPS next to Canada Post next to USPS. No more working out which site a number belongs to.'
+  },
+  {
+    title: 'It keeps checking so you do not have to',
+    body: 'Every parcel is re-checked daily until it arrives, and hourly on the day it is due, so “out for delivery” reaches you in time to be home.'
+  }
+];
+
+const INSTALL_STEPS = [
+  { title: 'Open cargopax.ca on your phone', body: 'Sign in with the same account you use on your computer.' },
+  {
+    title: 'Add it to your Home Screen',
+    body: 'On iPhone, tap Share in Safari, then Add to Home Screen. On Android, choose Install app from Chrome’s menu.'
+  },
+  { title: 'Turn on notifications', body: 'In Settings, tap Turn on notifications. That is it: no app store, no account to link.' }
+];
 
 const STEPS = [
   {
@@ -34,36 +75,146 @@ export default function Home() {
       <JsonLd data={organizationSchema()} />
       <JsonLd data={webSiteSchema()} />
 
-      <section className="max-w-4xl mx-auto px-4 pt-16 pb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight">
-          Your parcels, tracked from the emails you already get
-        </h1>
-        <p className="mt-5 text-lg text-gray-700 max-w-2xl leading-8">
-          Forward a shipping email to your own <span className="font-mono">@cargopax.ca</span> address. CargoPax
-          picks out the tracking links, follows each parcel to the door, and tells you when something changes.
-          No copying tracking numbers, no browser extension, no app to install.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/register"
-            className="bg-blue-600 text-white px-5 py-3 rounded-md hover:bg-blue-700 font-medium"
-          >
-            Create an account
-          </Link>
-          <Link
-            href="/how-it-works"
-            className="px-5 py-3 rounded-md border border-gray-300 text-gray-800 hover:bg-gray-50 font-medium"
-          >
-            See how it works
-          </Link>
+      <section className="max-w-6xl mx-auto px-4 pt-14 pb-12 lg:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
+              Parcel tracking without the checking
+            </p>
+            <h1 className="mt-3 text-4xl sm:text-5xl font-bold text-gray-900 tracking-tight text-balance">
+              Know the moment your parcel is out for delivery
+            </h1>
+            <p className="mt-5 text-lg text-gray-700 max-w-xl leading-8">
+              Forward the shipping email to your own <span className="font-mono">@cargopax.ca</span> address, once.
+              CargoPax finds the tracking number, keeps checking with the carrier, and puts a notification on your
+              phone when the parcel ships, when it is out for delivery, and when it arrives.
+            </p>
+            <ul className="mt-6 space-y-2 text-gray-800">
+              {['No tracking numbers to copy', 'No carrier websites to refresh', 'No app store: add it to your Home Screen'].map(
+                item => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckIcon />
+                    <span>{item}</span>
+                  </li>
+                )
+              )}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/register"
+                className="bg-blue-600 text-white px-5 py-3 rounded-md hover:bg-blue-700 font-medium"
+              >
+                Create an account
+              </Link>
+              <Link
+                href="/how-it-works"
+                className="px-5 py-3 rounded-md border border-gray-300 text-gray-800 hover:bg-gray-50 font-medium"
+              >
+                See how it works
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-gray-500">
+              Works with UPS, FedEx, USPS, DHL, Canada Post and Purolator.{' '}
+              <Link href="/carriers" className="text-blue-700 hover:underline">
+                What we read from each carrier
+              </Link>
+              .
+            </p>
+          </div>
+          <div>
+            <PhoneNotifications />
+            <p className="mt-4 text-center text-sm text-gray-500 max-w-[320px] mx-auto">
+              What arrives on your lock screen. The wording is exactly what CargoPax sends.
+            </p>
+          </div>
         </div>
-        <p className="mt-4 text-sm text-gray-500">
-          Works with UPS, FedEx, USPS, DHL, Canada Post and Purolator.{' '}
-          <Link href="/carriers" className="text-blue-700 hover:underline">
-            What we read from each carrier
-          </Link>
-          .
-        </p>
+      </section>
+
+      <section className="border-t border-gray-200 bg-gray-50" aria-labelledby="difference">
+        <div className="max-w-5xl mx-auto px-4 py-14">
+          <h2 id="difference" className="text-2xl sm:text-3xl font-semibold text-gray-900 text-center text-balance">
+            Stop chasing parcels. Let them report in.
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-gray-200 bg-white p-6">
+              <h3 className="font-semibold text-gray-500">Tracking parcels the usual way</h3>
+              <ul className="mt-4 space-y-3">
+                {WITHOUT.map(item => (
+                  <li key={item} className="flex items-start gap-3 text-gray-600">
+                    <CrossIcon />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border-2 border-blue-600 bg-white p-6 shadow-sm">
+              <h3 className="font-semibold text-blue-700">With CargoPax</h3>
+              <ul className="mt-4 space-y-3">
+                {WITH.map(item => (
+                  <li key={item} className="flex items-start gap-3 text-gray-900">
+                    <CheckIcon />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 py-16" aria-labelledby="one-page">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <figure>
+            <img
+              src="/screenshots/dashboard.webp"
+              alt="The CargoPax dashboard: the organization's forwarding address at the top, then a list of shipments from UPS, Canada Post and USPS, each with a four-step journey and an estimated delivery date."
+              width={1536}
+              height={1733}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto rounded-xl border border-gray-200 shadow-xl"
+            />
+            <figcaption className="mt-3 text-sm text-gray-500 text-center">
+              The CargoPax dashboard, with sample parcels.
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="one-page" className="text-2xl sm:text-3xl font-semibold text-gray-900 text-balance">
+              Every parcel you are waiting for, on one page
+            </h2>
+            <dl className="mt-8 space-y-6">
+              {DASHBOARD_POINTS.map(point => (
+                <div key={point.title}>
+                  <dt className="font-semibold text-gray-900">{point.title}</dt>
+                  <dd className="mt-1 text-gray-700 leading-7">{point.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-gradient-to-b from-blue-700 to-indigo-900 text-white" aria-labelledby="on-your-phone">
+        <div className="max-w-5xl mx-auto px-4 py-16">
+          <h2 id="on-your-phone" className="text-2xl sm:text-3xl font-semibold text-balance">
+            Notifications like an app, without the app store
+          </h2>
+          <p className="mt-4 text-blue-100 max-w-2xl leading-7">
+            CargoPax installs from the browser in a few seconds and sends system notifications on iPhone, iPad and
+            Android, right next to your messages. Prefer email? Every update arrives there too.
+          </p>
+          <ol className="mt-10 grid gap-6 sm:grid-cols-3">
+            {INSTALL_STEPS.map((step, index) => (
+              <li key={step.title} className="rounded-xl bg-white/10 p-5 ring-1 ring-white/15">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-blue-700 text-sm font-semibold">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 font-semibold">{step.title}</h3>
+                <p className="mt-1 text-blue-100 leading-7">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="border-t border-gray-200 bg-gray-50">
@@ -106,10 +257,9 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-gray-900">Notifications that arrive</h3>
+            <h3 className="font-semibold text-gray-900">Sorted your way</h3>
             <p className="mt-1 text-gray-700 leading-7">
-              Email, plus notifications on the web and on iPhone and iPad once you add CargoPax to the Home
-              Screen.
+              Put parcels into groups by project, client or person, so everyone finds theirs without scrolling.
             </p>
           </div>
         </div>
@@ -196,5 +346,25 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-blue-600">
+      <path
+        fillRule="evenodd"
+        d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function CrossIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gray-400">
+      <path d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" />
+    </svg>
   );
 }
